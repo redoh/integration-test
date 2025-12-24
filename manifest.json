@@ -10,7 +10,8 @@
     },
     "permissions": [
       "read:transactions",
-      "webhook:send"
+      "webhook:send",
+      "config:read"
     ],
     "hooks": {
       "onTransaction": {
