@@ -1,0 +1,35 @@
+{
+    "$schema": "https://znode.dev/schemas/integration-manifest-v1.json",
+    "name": "My Webhook App",
+    "version": "1.0.0",
+    "description": "Sends transaction notifications to your webhook endpoint",
+    "author": {
+      "name": "Your Name",
+      "email": "you@example.com",
+      "website": "https://yoursite.com"
+    },
+    "permissions": [
+      "read:transactions",
+      "webhook:send"
+    ],
+    "hooks": {
+      "onTransaction": {
+        "filter": {
+          "blockchain": ["ethereum", "tron"],
+          "methods": ["*"]
+        },
+        "action": "webhook"
+      }
+    },
+    "config": {
+      "properties": {
+        "webhookUrl": {
+          "type": "string",
+          "format": "uri",
+          "title": "Webhook URL",
+          "description": "URL to receive transaction data"
+        }
+      },
+      "required": ["webhookUrl"]
+    }
+  }
